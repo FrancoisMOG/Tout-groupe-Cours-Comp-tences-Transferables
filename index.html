@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cours : Identifier et valoriser ses compétences transférables</title>
+    <style>
+        /* --- VARIABLES & RESET --- */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #27ae60;
+            --accent: #e67e22;
+            --bg-body: #f0f2f5;
+            --bg-paper: #ffffff;
+            --text-main: #333333;
+            --text-light: #666666;
+            --shadow-paper: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --radius: 8px;
+            --a4-width: 210mm;
+            --a4-min-height: 297mm;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* --- NAVIGATION / CONTROLS --- */
+        .controls-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* --- STYLES NOUVEAUX POUR LES NOUVEAUX BOUTONS --- */
+        
+        /* Audio Button Style */
+        .btn-audio {
+            background-color: #8e44ad; /* Violet */
+            color: white;
+        }
+        .btn-audio:hover {
+            background-color: #9b59b6;
+            box-shadow: 0 4px 12px rgba(142, 68, 173, 0.3);
+        }
+
+        /* PDF Button Style */
+        .btn-pdf {
+            background-color: #2980b9; /* Bleu */
+            color: white;
+        }
+        .btn-pdf:hover {
+            background-color: #3498db;
+            box-shadow: 0 4px 12px rgba(41, 128, 185, 0.3);
+        }
+
+        /* Quiz Button Style (Pied de page) */
+        .btn-quiz {
+            background-color: #c0392b; /* Rouge */
+            color: white;
+            display: block;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            justify-content: center;
+        }
+        .btn-quiz:hover {
+            background-color: #a93226;
+            box-shadow: 0 4px 12px rgba(192, 57, 43, 0.3);
+        }
+
+        /* ---------------------------------------------------- */
+
+        .btn-exercise {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-exercise:hover {
+            background-color: #34495e;
+            box-shadow: 0 4px 12px rgba(44, 62, 80, 0.3);
+        }
+
+        .btn-skills {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-skills:hover {
+            background-color: #219150;
+            box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+        }
+
+        .btn-print {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-print:hover {
+            background-color: #d35400;
+        }
+
+        /* --- PAPER LAYOUT (A4 SIMULATION) --- */
+        .paper-container {
+            background-color: var(--bg-paper);
+            width: 100%;
+            max-width: var(--a4-width);
+            min-height: var(--a4-min-height);
+            padding: 20mm; /* Standard A4 margin */
+            box-shadow: var(--shadow-paper);
+            margin-bottom: 80px; /* Space for floating buttons */
+            position: relative;
+        }
+
+        /* --- TYPOGRAPHY & CONTENT STYLING --- */
+        h1 {
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            border-bottom: 3px solid var(--secondary);
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h3 {
+            color: var(--text-main);
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-bottom: 1rem;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .intro-quote {
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--accent);
+            padding: 15px;
+            font-style: italic;
+            color: #555;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .objectives-box {
+            background-color: #e8f6f3;
+            border: 1px solid #d1f2eb;
+            padding: 15px 20px;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+        }
+
+        .objectives-box h3 {
+            margin-top: 0;
+            color: var(--secondary);
+        }
+
+        /* Cards for Skills Categories */
+        .skill-card {
+            border: 1px solid #eee;
+            border-radius: var(--radius);
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .skill-card h3 {
+            color: var(--primary);
+            border-bottom: 1px solid #eee;
+            padding-bottom: 8px;
+            margin-top: 0;
+        }
+
+        /* Table Styling */
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        /* --- MODALS (Interactive Sections) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 700px;
+            max-height: 85vh;
+            border-radius: 12px;
+            padding: 30px;
+            position: relative;
+            overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #999;
+            line-height: 1;
+        }
+
+        .close-modal:hover {
+            color: var(--primary);
+        }
+
+        /* Interactive Checkboxes for Skills Modal */
+        .skill-checklist {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .checkbox-item:hover {
+            background-color: #f9f9f9;
+        }
+
+        .checkbox-item input {
+            accent-color: var(--secondary);
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Exercise Form */
+        .exercise-textarea {
+            width: 100%;
+            height: 150px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-family: inherit;
+            margin-bottom: 10px;
+            resize: vertical;
+        }
+
+        /* --- PRINT STYLES --- */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .paper-container {
+                box-shadow: none;
+                margin: 0;
+                width: 100%;
+                max-width: none;
+                min-height: auto;
+                padding: 0; /* Let printer handle margins or set specific mm */
+            }
+
+            .controls-bar {
+                display: none !important;
+            }
+
+            .modal-overlay {
+                display: none !important;
+            }
+
+            /* Ensure links are handled cleanly */
+            a {
+                text-decoration: none;
+                color: black;
+            }
+            
+            h1 {
+                font-size: 18pt;
+                color: #000;
+            }
+
+            h2 {
+                font-size: 14pt;
+                color: #000;
+                margin-top: 15px;
+            }
+        }
+
+        /* --- RESPONSIVE MOBILE --- */
+        @media (max-width: 768px) {
+            .paper-container {
+                padding: 15px;
+                width: 100%;
+            }
+
+            .controls-bar {
+                width: 90%;
+                justify-content: space-around;
+                padding: 10px;
+                flex-wrap: wrap; /* Permet le retour à la ligne si trop de boutons */
+            }
+
+            .btn span {
+                display: none; /* Hide text on small screens, keep icons if added */
+            }
+            
+            .btn::after {
+                content: attr(data-icon); /* Fallback if needed */
+            }
+            
+            .btn span.mobile-visible {
+                display: inline;
+            }
+
+            .skill-checklist {
+                grid-template-columns: 1fr;
+            }
+            
+            /* Ajustement spécifique pour le bouton Quiz sur mobile */
+            .btn-quiz {
+                padding: 15px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barre de navigation flottante -->
+    <nav class="controls-bar no-print">
+        <!-- Élément Audio caché -->
+        <audio id="audio-course" src="Le_capital_invisible_de_votre_reconversion.m4a" preload="none"></audio>
+
+        <!-- Bouton Audio Play/Pause -->
+        <button class="btn btn-audio" id="audio-btn" onclick="toggleAudio()" data-icon="🎧">
+            <span id="audio-text">🎧 Écouter</span>
+        </button>
+
+        <!-- Bouton Résumé PDF -->
+        <a href="Le_capital_invisible_de_votre_reconversion.pdf" target="_blank" class="btn btn-pdf" data-icon="📄">
+            <span>📄 Résumé PDF</span>
+        </a>
+
+        <button class="btn btn-exercise" onclick="openModal('modal-exercise')" data-icon="✏️">
+            <span>✏️ Exercice</span>
+        </button>
+        <button class="btn btn-skills" onclick="openModal('modal-skills')" data-icon="⚡">
+            <span>⚡ Mes compétences</span>
+        </button>
+        <button class="btn btn-print" onclick="window.print()" data-icon="🖨️">
+            <span>🖨️ Imprimer</span>
+        </button>
+    </nav>
+
+    <!-- Contenu principal format A4 -->
+    <main class="paper-container">
+        <header>
+            <h1>Identifier et valoriser ses compétences transférables</h1>
+        </header>
+
+        <section class="objectives-box">
+            <h3>🎯 Objectifs du cours</h3>
+            <ul>
+                <li>Comprendre ce que sont les compétences transférables et pourquoi elles sont essentielles.</li>
+                <li>Identifier leurs compétences issues de leurs expériences professionnelles, personnelles et passionnelles.</li>
+                <li>Faire le lien entre leurs compétences et un nouveau métier.</li>
+                <li>Valoriser ces compétences dans un CV, une lettre ou un entretien.</li>
+            </ul>
+        </section>
+
+        <article>
+            <h2>1. Introduction : Pourquoi parler de compétences transférables ?</h2>
+            <p>
+                La reconversion professionnelle n’est pas un retour à zéro. C’est un transfert, une réutilisation, une réinvention.
+                Beaucoup d’adultes pensent :
+            </p>
+            <div class="intro-quote">
+                « Je n’ai jamais fait ce métier, donc je n’ai pas les compétences. »
+            </div>
+            <p>
+                C’est faux. Ils ont déjà développé des compétences utiles ailleurs, parfois sans s’en rendre compte.
+                Ce cours vise à leur faire prendre conscience de ce capital invisible.
+            </p>
+
+            <h2>2. Comprendre les compétences transférables</h2>
+            <p>
+                <strong>🌱 Définition simple :</strong><br>
+                Les compétences transférables sont des capacités que l’on peut utiliser dans plusieurs métiers, même très différents.
+                Elles se répartissent en trois familles :
+            </p>
+
+            <div class="skill-card">
+                <h3>A. Compétences techniques transférables</h3>
+                <p>Ce sont des savoir-faire concrets, réutilisables dans différents contextes. Exemples :</p>
+                <ul>
+                    <li>Utiliser un logiciel</li>
+                    <li>Gérer un planning</li>
+                    <li>Rédiger un document</li>
+                    <li>Analyser une situation</li>
+                </ul>
+            </div>
+
+            <div class="skill-card">
+                <h3>B. Compétences transversales (soft skills)</h3>
+                <p>Ce sont les comportements professionnels. Exemples :</p>
+                <ul>
+                    <li>Communication</li>
+                    <li>Organisation</li>
+                    <li>Gestion du stress</li>
+                    <li>Travail en équipe</li>
+                    <li>Adaptabilité</li>
+                </ul>
+            </div>
+
+            <div class="skill-card">
+                <h3>🎨 C. Compétences issues de la vie personnelle</h3>
+                <p>Elles viennent des passions, hobbies, responsabilités familiales, engagements. Exemples :</p>
+                <ul>
+                    <li><strong>Sport</strong> → discipline, persévérance</li>
+                    <li><strong>Cuisine</strong> → organisation, rigueur</li>
+                    <li><strong>Jeux vidéo</strong> → stratégie, prise de décision</li>
+                    <li><strong>Bénévolat</strong> → empathie, gestion de groupe</li>
+                    <li><strong>Parentalité</strong> → patience, gestion de conflits</li>
+                </ul>
+            </div>
+
+            <h2>Les 20 compétences transférables les plus recherchées</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 30%;">Domaine</th>
+                            <th>Compétences</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Organisation</strong></td>
+                            <td>Gestion du temps, planification, priorisation</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Communication</strong></td>
+                            <td>Écoute active, expression claire, pédagogie</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Relationnel</strong></td>
+                            <td>Travail en équipe, empathie, gestion de conflits</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Autonomie</strong></td>
+                            <td>Prise d’initiative, fiabilité, gestion de projet</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Résolution de problèmes</strong></td>
+                            <td>Analyse, créativité, prise de décision</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Adaptabilité</strong></td>
+                            <td>Apprentissage rapide, flexibilité, curiosité</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Leadership</strong></td>
+                            <td>Motivation, coordination, gestion de groupe</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Conclusion</h2>
+            <p>
+                La reconversion n’est pas une rupture. C’est une continuité intelligente, un transfert de forces, une mise en lumière de ce que l’on sait déjà faire.
+            </p>
+        </article>
+
+        <!-- Section Quiz Ajoutée à la fin du document -->
+        <section style="margin-top: 50px; text-align: center; padding-top: 20px; border-top: 2px dashed #eee;">
+            <p style="margin-bottom: 20px; font-size: 1.1rem; color: var(--primary);">Vous avez terminé le cours ? Passez au test maintenant.</p>
+            <a href="https://francoismog.github.io/Tout-groupe-quiz-cours-comp-tences-transferables/" target="_blank" class="btn btn-quiz">
+                🧩 Passer le Quiz
+            </a>
+        </section>
+
+        <footer style="margin-top: 50px; text-align: center; color: #999; font-size: 0.8rem; border-top: 1px solid #eee; padding-top: 10px;">
+            &copy; Cours de formation professionnelle - Identifier et valoriser ses compétences transférables.
+        </footer>
+    </main>
+
+    <!-- MODAL EXERCICE -->
+    <div id="modal-exercise" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal-exercise')">&times;</span>
+            <h2 style="color: var(--primary);">✏️ Exercice Pratique</h2>
+            <p><strong>But :</strong> Identifier 3 compétences cachées dans une activité non professionnelle.</p>
+            <hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0;">
+            
+            <p>Prenez une de vos passions (ex: jeux vidéo, jardinage, voyage) et listez les actions concrètes que vous réalisez.</p>
+            
+            <form onsubmit="event.preventDefault(); alert('Excellent ! Prenez le temps de noter ces réflexions sur un carnet.');">
+                <div style="margin-bottom: 15px;">
+                    <label for="hobby"><strong>Votre passion / activité :</strong></label>
+                    <input type="text" id="hobby" placeholder="Ex: Je joue à un jeu de stratégie en ligne..." style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                    <label for="skills-found"><strong>Quelles compétences cela développe-t-il ?</strong></label>
+                    <textarea id="skills-found" class="exercise-textarea" placeholder="Ex: Je coordonne une équipe de 10 personnes (Leadership), je gère un budget virtuel (Gestion)..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-skills" style="width: 100%; justify-content: center;">Valider ma réflexion</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL MES COMPETENCES -->
+    <div id="modal-skills" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal-skills')">&times;</span>
+            <h2 style="color: var(--secondary);">⚡ Mes compétences transférables</h2>
+            <p>Cochez les compétences que vous possédez déjà. Cette liste vous servira pour la rédaction de votre CV.</p>
+            
+            <div class="skill-checklist">
+                <!-- Génération dynamique des cases à cocher basées sur le cours -->
+                <label class="checkbox-item"><input type="checkbox"> Gestion du temps</label>
+                <label class="checkbox-item"><input type="checkbox"> Planification</label>
+                <label class="checkbox-item"><input type="checkbox"> Priorisation</label>
+                <label class="checkbox-item"><input type="checkbox"> Écoute active</label>
+                <label class="checkbox-item"><input type="checkbox"> Expression claire</label>
+                <label class="checkbox-item"><input type="checkbox"> Pédagogie</label>
+                <label class="checkbox-item"><input type="checkbox"> Travail en équipe</label>
+                <label class="checkbox-item"><input type="checkbox"> Empathie</label>
+                <label class="checkbox-item"><input type="checkbox"> Gestion de conflits</label>
+                <label class="checkbox-item"><input type="checkbox"> Prise d’initiative</label>
+                <label class="checkbox-item"><input type="checkbox"> Fiabilité</label>
+                <label class="checkbox-item"><input type="checkbox"> Gestion de projet</label>
+                <label class="checkbox-item"><input type="checkbox"> Analyse</label>
+                <label class="checkbox-item"><input type="checkbox"> Créativité</label>
+                <label class="checkbox-item"><input type="checkbox"> Prise de décision</label>
+                <label class="checkbox-item"><input type="checkbox"> Flexibilité</label>
+                <label class="checkbox-item"><input type="checkbox"> Curiosité</label>
+                <label class="checkbox-item"><input type="checkbox"> Motivation</label>
+                <label class="checkbox-item"><input type="checkbox"> Coordination</label>
+                <label class="checkbox-item"><input type="checkbox"> Gestion de groupe</label>
+            </div>
+            
+            <div style="margin-top: 20px; text-align: right;">
+                <button class="btn btn-exercise" onclick="alert('Vous avez sélectionné ' + document.querySelectorAll('input[type="checkbox"]:checked').length + ' compétences. Bravo !');">
+                    Voir le bilan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- GESTION DU LECTEUR AUDIO ---
+        const audioPlayer = document.getElementById('audio-course');
+        const audioBtn = document.getElementById('audio-btn');
+        const audioText = document.getElementById('audio-text');
+
+        function toggleAudio() {
+            if (audioPlayer.paused) {
+                audioPlayer.play();
+                audioText.textContent = "⏸️ Pause";
+                // Optionnel : changer légèrement la couleur pour montrer l'état actif
+                audioBtn.style.backgroundColor = "#9b59b6"; 
+            } else {
+                audioPlayer.pause();
+                audioText.textContent = "🎧 Écouter";
+                // Réinitialiser la couleur via CSS en supprimant le style inline
+                audioBtn.style.backgroundColor = "";
+            }
+        }
+
+        // Réinitialiser le bouton si l'audio arrive à la fin
+        audioPlayer.onended = function() {
+            audioText.textContent = "🎧 Écouter";
+            audioBtn.style.backgroundColor = "";
+        };
+
+        // --- FONCTIONS MODALES EXISTANTES ---
+        
+        // Fonction pour ouvrir une modale
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('active');
+                // Empêcher le scroll du body quand la modale est ouverte
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        // Fonction pour fermer une modale
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('active');
+                // Rétablir le scroll
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Fermer la modale si on clique en dehors du contenu
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                event.target.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+</html>
